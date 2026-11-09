@@ -6,7 +6,7 @@
 <title>The Argot | The Yale Broadcasting Company’s hip-hop magazine</title>
 <meta name="description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 coming soon.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#fafaf7">
 <link rel="canonical" href="https://argot.press/">
 
 <meta property="og:type" content="website">
@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://argot.press/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Argot logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Argot">
 <meta name="twitter:description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 coming soon.">
@@ -42,49 +43,34 @@
 }
 </script>
 
+<link rel="preload" as="image" href="/argot-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0a0a0a; --fg:#f2efe9; --muted:#a8a39a; --accent:#d4af37; }
+  :root { --bg:#fafaf7; --fg:#000; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { height:100%; }
   body {
-    background: radial-gradient(ellipse at 50% 0%, #1a1a1a 0%, var(--bg) 60%);
+    min-height:100vh; min-height:100dvh;
+    background:var(--bg);
     color:var(--fg);
-    font-family:'Space Grotesk', system-ui, -apple-system, sans-serif;
+    font-family:'Archivo', system-ui, -apple-system, sans-serif;
     display:flex; align-items:center; justify-content:center;
     text-align:center; padding:2rem;
   }
-  main { max-width:44rem; }
-  h1 {
-    font-family:'Bodoni Moda', 'Playfair Display', Georgia, serif;
-    font-style:italic; font-weight:700;
-    font-size:clamp(4rem, 20vw, 11rem);
-    line-height:.9; letter-spacing:-.02em;
-    text-transform:uppercase;
+  main { width:100%; max-width:40rem; }
+  h1 { line-height:0; }
+  h1 img { display:block; width:100%; height:auto; margin:0 auto; }
+  p {
+    margin-top:2.5rem;
+    font-size:clamp(1rem, 2.6vw, 1.2rem); line-height:1.5; font-weight:400;
   }
-  h1 .the {
-    display:block;
-    font-size:clamp(.9rem, 3.5vw, 1.6rem);
-    letter-spacing:.5em;
-    padding-left:.5em;
-    margin-bottom:1rem;
-    line-height:1;
-  }
-  .rule { width:4rem; height:2px; background:var(--accent); margin:2rem auto; }
-  p { font-size:clamp(1rem, 2.6vw, 1.35rem); line-height:1.5; color:var(--muted); }
-  p strong {
-    display:block; margin-top:1rem; color:var(--fg); font-weight:500;
-    letter-spacing:.28em; text-transform:uppercase;
-    font-size:clamp(.8rem, 2.2vw, 1rem);
-  }
+  p strong { display:block; margin-top:.4rem; font-weight:500; }
 </style>
 </head>
 <body>
   <main>
-    <h1><span class="the">The</span>Argot</h1>
-    <div class="rule"></div>
+    <h1><img src="/argot-logo.png" width="1000" height="422" alt="The Argot"></h1>
     <p>The Yale Broadcasting Company’s new hip-hop magazine.
       <strong>Issue 1 coming soon</strong>
     </p>
