@@ -1,0 +1,87 @@
+{# Shared <head> for every page. #}
+{% macro head(site, title, description, path, og_type="website", image=None, image_w=1200, image_h=630, image_alt=None, robots="index, follow", jsonld=None, preload_logo=False, og_title=None) %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="{{ robots }}">
+<meta name="theme-color" content="{{ site.colors.background }}">
+<meta name="color-scheme" content="light">
+{% if robots.startswith("index") %}
+<link rel="canonical" href="{{ site.url }}{{ path }}">
+{% endif %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+{% if launched %}
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/feed.xml">
+{% endif %}
+
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ og_title or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ path }}">
+<meta property="og:image" content="{{ site.url }}{{ image or '/og.png' }}">
+<meta property="og:image:width" content="{{ image_w }}">
+<meta property="og:image:height" content="{{ image_h }}">
+<meta property="og:image:alt" content="{{ image_alt or 'The Argot logo' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title or title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ site.url }}{{ image or '/og.png' }}">
+<meta name="twitter:image:alt" content="{{ image_alt or 'The Argot logo' }}">
+{% if jsonld %}
+
+<script type="application/ld+json">
+{{ jsonld | safe }}
+</script>
+{% endif %}
+
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+{% if preload_logo %}
+<link rel="preload" as="image" href="/argot-logo.png">
+{% endif %}
+{{ analytics(site) }}
+{% endmacro %}
+
+{# Privacy-friendly analytics. Configure in _content/site.json → analytics. #}
+{% macro analytics(site) %}
+{% set a = site.analytics %}
+{% if a.provider == "goatcounter" and a.goatcounter_code %}
+<script data-goatcounter="https://{{ a.goatcounter_code }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.argotTrack=function(p,t){window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})};</script>
+{% elif a.provider == "umami" and a.umami_website_id %}
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ a.umami_website_id }}"></script>
+<script>window.argotTrack=function(p){window.umami&&umami.track(p)};</script>
+{% elif a.provider == "plausible" %}
+<script defer data-domain="{{ site.url.split('//')[1] }}" src="https://plausible.io/js/script.js"></script>
+<script>window.argotTrack=function(p){window.plausible&&plausible(p)};</script>
+{% elif a.provider == "cloudflare" and a.cloudflare_token %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ a.cloudflare_token }}"}'></script>
+{% endif %}
+{% endmacro %}
+
+{% macro header(site, current="") %}
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <a class="site-logo" href="/" aria-label="{{ site.name }}, home"><img src="/argot-logo.png" width="1000" height="422" alt="{{ site.name }}"></a>
+  <nav aria-label="Main">
+    <a href="/issues/"{% if current == "issues" %} aria-current="page"{% endif %}>Issues</a>
+    <a href="/about/"{% if current == "about" %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>
+{% endmacro %}
+
+{% macro footer(site) %}
+<footer class="site-footer">
+  <p>© {{ site.year }} {{ site.name }}, a {{ site.publisher }} publication.</p>
+  <p>
+    <a href="/about/">About</a>
+    {% if site.instagram %}<a href="https://www.instagram.com/{{ site.instagram }}/" rel="me">Instagram</a>{% endif %}
+    {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+  </p>
+</footer>
+{% endmacro %}

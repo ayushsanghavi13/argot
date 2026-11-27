@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.language }}">
+  <title>{{ site.name }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <id>{{ site.url }}/</id>
+  <updated>{{ updated }}T00:00:00Z</updated>
+  <icon>{{ site.url }}/icon-192.png</icon>
+  <author><name>{{ site.name }}</name></author>
+{% for issue in issues %}
+{% for a in issue.articles if a.has_text %}
+  <entry>
+    <title>{{ a.title }}</title>
+    <link href="{{ site.url }}{{ a.path }}"/>
+    <id>{{ site.url }}{{ a.path }}</id>
+    <published>{{ a.date | default(issue.date) }}T00:00:00Z</published>
+    <updated>{{ a.updated | default(a.date) | default(issue.date) }}T00:00:00Z</updated>
+{% for n in a.authors %}
+    <author><name>{{ n }}</name></author>
+{% endfor %}
+    <summary>{{ a.description }}</summary>
+  </entry>
+{% endfor %}
+  <entry>
+    <title>{{ issue.title }}{% if issue.subtitle %}: {{ issue.subtitle }}{% endif %}</title>
+    <link href="{{ site.url }}{{ issue.path }}"/>
+    <id>{{ site.url }}{{ issue.path }}</id>
+    <published>{{ issue.date }}T00:00:00Z</published>
+    <updated>{{ issue.updated | default(issue.date) }}T00:00:00Z</updated>
+    <summary>{{ issue.description or ("Read " ~ issue.title ~ " of " ~ site.name ~ " online.") }}</summary>
+  </entry>
+{% endfor %}
+</feed>

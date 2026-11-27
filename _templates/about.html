@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set current = "about" %}
+{% block head %}{{ head(site, "About | " ~ site.name, meta.description, "/about/", jsonld=jsonld) }}{% endblock %}
+{% block main %}
+<article class="prose page">
+  <h1>{{ meta.title }}</h1>
+  {{ body | safe }}
+
+  {% if site.masthead %}
+  <h2>Masthead</h2>
+  <dl class="masthead">
+    {% for m in site.masthead %}
+    <div><dt>{{ m.role }}</dt><dd>{{ m.name }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+
+  <h2>Contact</h2>
+  <p>Get in touch at <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.instagram %}, or find us on Instagram at <a href="https://www.instagram.com/{{ site.instagram }}/" rel="me">@{{ site.instagram }}</a>{% endif %}.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% from "_macros.html" import head, header, footer with context %}
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+<script>document.documentElement.className+=" js"</script>
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block header %}{{ header(site, current|default("")) }}{% endblock %}
+<main id="content">
+{% block main %}{% endblock %}
+</main>
+{{ footer(site) }}
+{% block scripts %}{% endblock %}
+</body>
+</html>

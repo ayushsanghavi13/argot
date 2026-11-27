@@ -1,0 +1,40 @@
+{% from "_macros.html" import head, header, footer with context %}
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+{{ head(site, "Page not found | " ~ site.name, "This page doesn’t exist.", "/404.html", robots="noindex") }}
+{% if standalone %}
+<style>
+  @font-face { font-family:'Archivo'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/assets/fonts/archivo.woff2') format('woff2'); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; min-height:100dvh; background:{{ site.colors.background }}; color:{{ site.colors.text }};
+         font-family:'Archivo', system-ui, -apple-system, sans-serif; display:flex; align-items:center;
+         justify-content:center; text-align:center; padding:2rem; }
+  main { width:100%; max-width:24rem; }
+  img { display:block; width:100%; height:auto; }
+  h1 { margin-top:2.5rem; font-size:1.2rem; font-weight:500; }
+  p { margin-top:.4rem; font-size:1.05rem; line-height:1.5; }
+  a { color:inherit; }
+</style>
+{% else %}
+<link rel="stylesheet" href="/assets/css/site.css">
+{% endif %}
+</head>
+<body>
+{% if standalone %}
+  <main>
+    <a href="/"><img src="/argot-logo.png" width="1000" height="422" alt="{{ site.name }}, home"></a>
+    <h1>Page not found</h1>
+    <p>This page doesn’t exist. <a href="/">Go to the homepage</a></p>
+  </main>
+{% else %}
+{{ header(site) }}
+<main id="content" class="page notfound">
+  <h1 class="page-title">Page not found</h1>
+  <p>This page doesn’t exist, or it has moved.</p>
+  <p><a class="button" href="/">Go to the homepage</a></p>
+</main>
+{{ footer(site) }}
+{% endif %}
+</body>
+</html>

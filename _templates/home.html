@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block head %}{{ head(site, site.name ~ " | The Yale Broadcasting Company’s hip-hop magazine", site.description, "/", image=issue.path ~ "og.jpg", image_alt="Cover of The Argot, " ~ issue.title, jsonld=jsonld, preload_logo=True, og_title=site.name) }}{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block header %}<a class="skip" href="#content">Skip to content</a>{% endblock %}
+{% block main %}
+<header class="home-masthead">
+  <h1><img src="/argot-logo.png" width="1000" height="422" alt="{{ site.name }}"></h1>
+  <p>{{ site.tagline }}</p>
+  <nav aria-label="Main"><a href="/issues/">Issues</a><a href="/about/">About</a></nav>
+</header>
+
+<section class="feature" aria-labelledby="latest-title">
+  <a class="feature-cover" href="{{ issue.path }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ issue.path }}pages/p001-md.webp"
+         srcset="{{ issue.path }}pages/p001-md.webp 900w, {{ issue.path }}pages/p001-lg.webp 1800w"
+         sizes="(min-width: 60rem) 26rem, 80vw"
+         width="{{ issue.pages[0].w }}" height="{{ issue.pages[0].h }}" alt="" fetchpriority="high">
+  </a>
+  <div class="feature-text">
+    <p class="kicker">Out now · {{ issue.date_human }}</p>
+    <h2 id="latest-title">{{ issue.title }}{% if issue.subtitle %}<span>{{ issue.subtitle }}</span>{% endif %}</h2>
+    {% if issue.description %}<p class="feature-dek">{{ issue.description }}</p>{% endif %}
+    <a class="button" href="{{ issue.path }}">Read {{ issue.title }}</a>
+    {% if issue.articles %}
+    <h3 class="toc-label">In this issue</h3>
+    <ol class="toc-mini">
+      {% for a in issue.articles %}
+      <li><a href="{{ a.path }}">{{ a.title }}</a>{% if a.subject and a.subject != a.title %} <span>{{ a.subject }}</span>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

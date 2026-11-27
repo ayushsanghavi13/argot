@@ -1,0 +1,13 @@
+# local preview build
+_preview/
+__pycache__/
+*.pyc
+
+# Source PDFs stay out of the repo (large, and the repo is public).
+# Keep them in OneDrive next to the InDesign files.
+_content/issues/*/*.pdf
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

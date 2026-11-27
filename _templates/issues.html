@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set current = "issues" %}
+{% block head %}{{ head(site, "Issues | " ~ site.name, "Every issue of " ~ site.name ~ ", the Yale Broadcasting Company’s hip-hop magazine, to read online.", "/issues/", image=issues[0].path ~ "og.jpg", image_alt="Cover of The Argot, " ~ issues[0].title, jsonld=jsonld) }}{% endblock %}
+{% block main %}
+<div class="page">
+  <h1 class="page-title">Issues</h1>
+  <ul class="issue-grid">
+    {% for i in issues %}
+    <li>
+      <a href="{{ i.path }}">
+        <img src="{{ i.path }}pages/p001-md.webp" width="{{ i.pages[0].w }}" height="{{ i.pages[0].h }}" alt="" loading="{{ 'eager' if loop.first else 'lazy' }}">
+        <span class="issue-name">{{ i.title }}{% if i.subtitle %}: {{ i.subtitle }}{% endif %}</span>
+        <time datetime="{{ i.date }}">{{ i.date_human }}</time>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

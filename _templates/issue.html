@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set current = "issues" %}
+{% block head %}{{ head(site, issue.title ~ (": " ~ issue.subtitle if issue.subtitle else "") ~ " | " ~ site.name, issue.description or ("Read " ~ issue.title ~ " of " ~ site.name ~ ", the Yale Broadcasting Company’s hip-hop magazine, online."), issue.path, image=issue.path ~ "og.jpg", image_alt="Cover of The Argot, " ~ issue.title, jsonld=jsonld) }}
+<link rel="preload" as="image" href="{{ issue.path }}pages/p001-md.webp" fetchpriority="high">{% endblock %}
+{% block body_class %}issue-page{% endblock %}
+{% block main %}
+<div class="issue-head">
+  <h1>{{ issue.title }}{% if issue.subtitle %}<span>{{ issue.subtitle }}</span>{% endif %}</h1>
+  <p><time datetime="{{ issue.date }}">{{ issue.date_human }}</time> · {{ issue.page_count }} pages</p>
+</div>
+
+{#
+  The reader. Without JavaScript this is a plain scrolling list of every page, which
+  also gives search engines and screen readers a sensible document. reader.js turns
+  it into a page-turning viewer.
+#}
+<section class="reader" id="reader" aria-label="{{ issue.title }}, print edition" data-ready="false">
+  <ol class="page-list">
+    {% for p in issue.pages %}
+    <li id="p{{ p.n }}">
+      <img src="{{ issue.path }}pages/{{ p.name }}-md.webp"
+           srcset="{{ issue.path }}pages/{{ p.name }}-md.webp 900w, {{ issue.path }}pages/{{ p.name }}-lg.webp 1800w"
+           sizes="(min-width: 50rem) 45rem, 100vw"
+           width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}"
+           {% if not loop.first %}loading="lazy" decoding="async"{% endif %}>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<script type="application/json" id="issue-data">{{ reader_json | safe }}</script>
+
+{% if issue.articles %}
+<section class="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">In this issue</h2>
+  <ol class="toc">
+    {% for a in issue.articles %}
+    <li>
+      <p class="kicker">{{ a.kind }}{% if a.subject %} · {{ a.subject }}{% endif %}</p>
+      <h3><a href="{{ a.path }}">{{ a.title }}</a></h3>
+      {% if a.dek %}<p class="dek">{{ a.dek }}</p>{% endif %}
+      <p class="toc-links">
+        {% if a.has_text %}<a href="{{ a.path }}">Read online{% if a.minutes %} · {{ a.minutes }} min{% endif %}</a>{% endif %}
+        <a href="{{ a.reader_path }}" data-goto="{{ a.start_page }}">View in print layout · {{ a.pages_label }}</a>
+      </p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if issue.credits %}
+<section class="credits prose">
+  <h2>Credits</h2>
+  {{ issue.credits }}
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/assets/js/reader.js" defer></script>{% endblock %}

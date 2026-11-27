@@ -1,0 +1,28 @@
+{
+  "launched": false,
+
+  "name": "The Argot",
+  "url": "https://argot.press",
+  "language": "en",
+  "publisher": "Yale Broadcasting Company",
+  "tagline": "The Yale Broadcasting Company’s new hip-hop magazine.",
+  "description": "The Yale Broadcasting Company’s hip-hop magazine: long-form, meaningful interviews with the artists who have something valuable to say.",
+  "coming_soon_description": "The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 coming soon.",
+  "coming_soon_line": "Issue 1 coming soon",
+  "founded": "2026",
+
+  "email": "argot@wybc.com",
+  "instagram": "argot.press",
+
+  "colors": { "background": "#fafaf7", "text": "#000000" },
+
+  "masthead": [],
+
+  "analytics": {
+    "provider": "goatcounter",
+    "_comment": "provider: null | \"goatcounter\" | \"umami\" | \"plausible\" | \"cloudflare\". Then set the matching id below.",
+    "goatcounter_code": "argot",
+    "umami_website_id": "",
+    "cloudflare_token": ""
+  }
+}

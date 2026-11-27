@@ -7,12 +7,16 @@
 <meta name="description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 coming soon.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#fafaf7">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://argot.press/">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Argot">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="The Argot">
 <meta property="og:description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 coming soon.">
 <meta property="og:url" content="https://argot.press/">
@@ -24,6 +28,7 @@
 <meta name="twitter:title" content="The Argot">
 <meta name="twitter:description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 coming soon.">
 <meta name="twitter:image" content="https://argot.press/og.png">
+<meta name="twitter:image:alt" content="The Argot logo">
 
 <script type="application/ld+json">
 {
@@ -31,26 +36,51 @@
   "@graph": [
     {
       "@type": "WebSite",
+      "@id": "https://argot.press/#website",
       "name": "The Argot",
-      "url": "https://argot.press/"
+      "url": "https://argot.press/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://argot.press/#organization"
+      }
     },
     {
       "@type": "Organization",
+      "@id": "https://argot.press/#organization",
       "name": "The Argot",
       "url": "https://argot.press/",
-      "description": "The Yale Broadcasting Company’s new hip-hop magazine.",
-      "parentOrganization": { "@type": "Organization", "name": "Yale Broadcasting Company" }
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://argot.press/argot-logo.png",
+        "width": 1000,
+        "height": 422
+      },
+      "description": "The Yale Broadcasting Company’s hip-hop magazine: long-form, meaningful interviews with the artists who have something valuable to say.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Yale Broadcasting Company"
+      },
+      "email": "argot@wybc.com",
+      "sameAs": [
+        "https://www.instagram.com/argot.press/"
+      ]
     }
   ]
 }
 </script>
 
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/argot-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<script data-goatcounter="https://argot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.argotTrack=function(p,t){window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})};</script>
+
+
 <style>
-  :root { --bg:#fafaf7; --fg:#000; }
+  @font-face {
+    font-family:'Archivo'; font-style:normal; font-weight:100 900; font-display:swap;
+    src:url('/assets/fonts/archivo.woff2') format('woff2');
+  }
+  :root { --bg:#fafaf7; --fg:#000000; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body {
     min-height:100vh; min-height:100dvh;

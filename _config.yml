@@ -1,0 +1,12 @@
+# GitHub Pages runs Jekyll on this repo, but only to copy the files as they are:
+# every page is pre-built by _tools/build.py. Jekyll skips anything whose name
+# starts with "_" or "." (so the source folders below are never published);
+# these lines make that explicit.
+include:
+  - .well-known
+exclude:
+  - README.md
+  - _content
+  - _templates
+  - _tools
+  - _preview

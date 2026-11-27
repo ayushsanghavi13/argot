@@ -1,0 +1,39 @@
+{% from "_macros.html" import head with context %}
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+{{ head(site, site.name ~ " | The Yale Broadcasting Company’s hip-hop magazine", site.coming_soon_description, "/", jsonld=jsonld, preload_logo=True, og_title=site.name) }}
+<style>
+  @font-face {
+    font-family:'Archivo'; font-style:normal; font-weight:100 900; font-display:swap;
+    src:url('/assets/fonts/archivo.woff2') format('woff2');
+  }
+  :root { --bg:{{ site.colors.background }}; --fg:{{ site.colors.text }}; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    min-height:100vh; min-height:100dvh;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Archivo', system-ui, -apple-system, sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:2rem;
+  }
+  main { width:100%; max-width:40rem; }
+  h1 { line-height:0; }
+  h1 img { display:block; width:100%; height:auto; margin:0 auto; }
+  p {
+    margin-top:2.5rem;
+    font-size:clamp(1rem, 2.6vw, 1.2rem); line-height:1.5; font-weight:400;
+  }
+  p strong { display:block; margin-top:.4rem; font-weight:500; }
+</style>
+</head>
+<body>
+  <main>
+    <h1><img src="/argot-logo.png" width="1000" height="422" alt="{{ site.name }}"></h1>
+    <p>{{ site.tagline }}
+      <strong>{{ site.coming_soon_line }}</strong>
+    </p>
+  </main>
+</body>
+</html>

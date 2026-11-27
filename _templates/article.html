@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set current = "issues" %}
+{% block head %}{{ head(site, a.title ~ " | " ~ site.name, a.description, a.path, og_type="article", image=issue.path ~ a.slug ~ "/og.jpg", image_alt=a.title ~ ", in The Argot " ~ issue.title, jsonld=jsonld) }}
+<meta property="article:published_time" content="{{ a.date | default(issue.date) }}">
+<meta property="article:section" content="{{ a.kind }}">
+{% for n in a.authors %}<meta property="article:author" content="{{ n }}">
+{% endfor %}{% endblock %}
+{% block main %}
+<article class="article">
+  <header class="article-head">
+    <p class="kicker"><a href="{{ issue.path }}">{{ issue.title }}</a> · {{ a.kind }}</p>
+    <h1>{{ a.title }}</h1>
+    {% if a.dek %}<p class="dek">{{ a.dek }}</p>{% endif %}
+    <p class="byline">
+      {% if a.authors %}By {{ a.authors | join(", ") }}{% endif %}
+      {% if a.photographers %}{% if a.authors %} · {% endif %}Photographs by {{ a.photographers | join(", ") }}{% endif %}
+    </p>
+    <p class="meta"><time datetime="{{ a.date | default(issue.date) }}">{{ (a.date | default(issue.date)) | human_date }}</time> · {{ a.minutes }} min read · <a href="{{ a.reader_path }}">View in print layout ({{ a.pages_label }})</a></p>
+  </header>
+
+  {% if a.hero_src %}
+  <figure class="article-hero">
+    <img src="{{ a.hero_src }}" alt="{{ a.hero_alt | default('') }}" fetchpriority="high">
+    {% if a.hero_caption %}<figcaption>{{ a.hero_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="prose article-body">
+    {{ a.body | safe }}
+  </div>
+
+  <footer class="article-foot">
+    <p><a href="{{ a.reader_path }}">See this piece as it appears in print →</a></p>
+    <nav class="article-nav" aria-label="More from {{ issue.title }}">
+      {% if a.prev %}<a class="prev" href="{{ a.prev.path }}"><span>Previous</span>{{ a.prev.title }}</a>{% endif %}
+      {% if a.next %}<a class="next" href="{{ a.next.path }}"><span>Next</span>{{ a.next.title }}</a>{% endif %}
+    </nav>
+    <p><a href="{{ issue.path }}">← Back to {{ issue.title }}</a></p>
+  </footer>
+</article>
+{% endblock %}

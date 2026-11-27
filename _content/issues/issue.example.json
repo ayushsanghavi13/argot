@@ -1,0 +1,29 @@
+{
+  "_help": "Copy this file to _content/issues/1/issue.json (folder name = issue number) and put the PDF beside it. Fields starting with _ are ignored. Optional fields can be deleted.",
+
+  "number": 1,
+  "title": "Issue 1",
+  "subtitle": "",
+  "date": "2027-02-01",
+  "description": "One or two sentences for search results and link previews.",
+  "source_pdf": "issue.pdf",
+  "first_page_alone": true,
+  "credits": "Optional. Markdown for an issue credits block, e.g. **Editor-in-chief** Name · **Design** Name",
+
+  "articles": [
+    {
+      "slug": "artist-name",
+      "title": "Headline as printed",
+      "dek": "Optional standfirst. Used for search results and previews.",
+      "kind": "Interview",
+      "subject": "Artist Name",
+      "authors": ["Writer Name"],
+      "start_page": 6,
+      "end_page": 13,
+      "image_page": 7,
+      "hero_image": "images/artist-name.jpg",
+      "hero_alt": "Describe the photo",
+      "hero_caption": "Optional caption"
+    }
+  ]
+}
