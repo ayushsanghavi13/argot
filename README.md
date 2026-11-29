@@ -64,6 +64,6 @@ Set `analytics.provider` in `site.json` to `goatcounter`, `umami`, `plausible` o
 ## Notes
 
 - `.well-known/security.txt` expires after a year. Any rebuild renews it.
-- Fonts: Archivo (UI) and Source Serif 4 (article text). To use the magazine's own
-  typefaces, add web-licensed `.woff2` files to `assets/fonts/` and change the
-  `@font-face` rules at the top of `assets/css/site.css`.
+- Fonts: Serious Sans (the magazine's typeface, web licence held) for the launched site,
+  with Archivo (SIL OFL) filling in characters Serious Sans lacks (– — … · © × arrows).
+  The coming-soon page still uses Archivo, as it did originally.
