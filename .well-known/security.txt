@@ -1,4 +1,4 @@
 Contact: mailto:argot@wybc.com
-Expires: 2027-11-22T00:00:00Z
+Expires: 2027-11-25T00:00:00Z
 Preferred-Languages: en
 Canonical: https://argot.press/.well-known/security.txt

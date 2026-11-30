@@ -6,6 +6,7 @@ include:
   - .well-known
 exclude:
   - README.md
+  - CLAUDE.md
   - _content
   - _templates
   - _tools

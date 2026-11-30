@@ -483,7 +483,10 @@ def preview_copy_static(out: Path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    # Windows consoles default to cp1252, which can't print the arrows in our messages.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", nargs="?", default="build", choices=["build", "extract"])
     ap.add_argument("issue", nargs="?", help="issue number (for extract)")
     ap.add_argument("--preview", action="store_true", help="build the launched site into _preview/")
