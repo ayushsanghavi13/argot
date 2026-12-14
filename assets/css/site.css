@@ -189,6 +189,42 @@ ol, ul { list-style:none; }
 @keyframes turn-next { from { opacity:.25; transform:translateX(18px); } to { opacity:1; transform:none; } }
 @keyframes turn-prev { from { opacity:.25; transform:translateX(-18px); } to { opacity:1; transform:none; } }
 
+/* spread mode: the magazine as a physical book. Spreads pair as printed, the closed cover sits
+   centred, and pages turn about the spine. */
+.reader[data-mode="spread"] .reader-view { align-items:center; }
+.book {
+  position:relative; width:calc(2 * var(--pw)); height:var(--ph); flex:none;
+  perspective:calc(6 * var(--pw)); transition:transform .7s cubic-bezier(.45,.05,.25,1);
+}
+.book .slot, .book .leaf { position:absolute; top:0; width:var(--pw); height:100%; }
+.book .slot.left, .book .leaf.left { left:0; }
+.book .slot.right, .book .leaf.right { left:var(--pw); }
+.book img { display:block; width:100%; height:100%; max-width:none; background:#fff; }
+.book .slot:not(.none) { cursor:pointer; box-shadow:0 10px 30px rgb(0 0 0 / .16); }
+.book .paper { background:#fbfaf6; }
+/* the gutter: paper curving into the spine */
+.book .slot::after, .book .side::after { content:""; position:absolute; inset:0; pointer-events:none; }
+.book .slot.left:not(.none)::after { background:linear-gradient(to left, rgb(0 0 0 / .22), rgb(0 0 0 / .06) 2.5%, transparent 9%); }
+.book .slot.right:not(.none)::after { background:linear-gradient(to right, rgb(0 0 0 / .22), rgb(0 0 0 / .06) 2.5%, transparent 9%); }
+.book .slot.right:not(.none):only-child::after, .book .slot.left.none + .slot.right::after { background:linear-gradient(to right, rgb(0 0 0 / .1), transparent 3%); }
+/* the turning leaf */
+.book .leaf { z-index:3; transform-style:preserve-3d; cursor:pointer; }
+.book .leaf.right { transform-origin:left center; }
+.book .leaf.left { transform-origin:right center; }
+.book .side { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#fbfaf6; }
+.book .side.none { background:transparent; }
+.book .side.back { transform:rotateY(180deg); }
+.book .leaf.right.go { animation:leaf-next .7s cubic-bezier(.3,.15,.25,1) forwards; }
+.book .leaf.left.go { animation:leaf-prev .7s cubic-bezier(.3,.15,.25,1) forwards; }
+.book .leaf.go .front::after { animation:leaf-dark .7s ease-in forwards; }
+.book .leaf.go .back::after { animation:leaf-light .7s ease-out forwards; }
+.book .leaf.right .front::after, .book .leaf.left .back::after { background:linear-gradient(to right, rgb(0 0 0 / .3), rgb(0 0 0 / .08) 30%, transparent); }
+.book .leaf.left .front::after, .book .leaf.right .back::after { background:linear-gradient(to left, rgb(0 0 0 / .3), rgb(0 0 0 / .08) 30%, transparent); }
+@keyframes leaf-next { from { transform:rotateY(0); } to { transform:rotateY(-180deg); } }
+@keyframes leaf-prev { from { transform:rotateY(0); } to { transform:rotateY(180deg); } }
+@keyframes leaf-dark { from { opacity:0; } to { opacity:1; } }
+@keyframes leaf-light { from { opacity:1; } to { opacity:0; } }
+
 .reader-arrow {
   position:absolute; top:50%; translate:0 -50%; z-index:2; width:3rem; height:3rem; border-radius:50%;
   display:grid; place-items:center; background:rgb(250 250 247 / .92); box-shadow:0 1px 4px rgb(0 0 0 / .18);

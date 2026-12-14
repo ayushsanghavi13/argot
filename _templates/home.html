@@ -25,7 +25,7 @@
     <h3 class="toc-label">In this issue</h3>
     <ol class="toc-mini">
       {% for a in issue.articles %}
-      <li><a href="{{ a.path }}">{{ a.title }}</a>{% if a.subject and a.subject != a.title %} <span>{{ a.subject }}</span>{% endif %}</li>
+      <li><a href="{{ a.path }}">{{ a.title }}</a>{% if a.subject and a.subject not in a.title %} <span>{{ a.subject }}</span>{% endif %}</li>
       {% endfor %}
     </ol>
     {% endif %}

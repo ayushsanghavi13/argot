@@ -33,6 +33,24 @@
     return e;
   }
   function src(p, size) { return D.base + p.f + '-' + size + '.webp'; }
+  function labelOf(n) {   // the page's printed name: its folio ("p. 4") or a label ("Cover")
+    var l = (D.pages[n - 1] && D.pages[n - 1].label) || String(n);
+    return /^\d+$/.test(l) ? 'p. ' + l : l;
+  }
+
+  // ---------- the physical book: slots in print order, paired into spreads ----------
+  // 0 = an unprinted page in the physical copy (e.g. inside front cover), null = no page.
+  var slots = [];
+  for (var sn = 1; sn <= N; sn++) {
+    slots.push(sn);
+    if ((D.blankAfter || []).indexOf(sn) !== -1) slots.push(0);
+  }
+  var spreads = [], si = 0;
+  if (D.firstAlone) { spreads.push([null, slots[0]]); si = 1; }
+  for (; si < slots.length; si += 2) spreads.push([slots[si], si + 1 < slots.length ? slots[si + 1] : null]);
+  var spreadOf = {};
+  spreads.forEach(function (sp, k) { sp.forEach(function (n) { if (n) spreadOf[n] = k; }); });
+  function pagesIn(k) { return spreads[k].filter(function (n) { return n; }); }
   function articleFor(n) {
     for (var i = 0; i < D.articles.length; i++) {
       var a = D.articles[i];
@@ -74,8 +92,8 @@
       var li = el('li');
       var b = el('button', { type: 'button', 'data-page': a.start });
       b.append(el('span', {}, ''), el('span', {}, ''));
-      b.firstChild.textContent = a.title + (a.subject && a.subject !== a.title ? ' · ' + a.subject : '');
-      b.lastChild.textContent = 'p. ' + a.start;
+      b.firstChild.textContent = a.title + (a.subject && a.title.indexOf(a.subject) === -1 ? ' · ' + a.subject : '');
+      b.lastChild.textContent = labelOf(a.start);
       li.append(b); list.append(li);
     });
     cbody.append(list);
@@ -85,7 +103,7 @@
     var li = el('li');
     var b = el('button', { type: 'button', 'data-page': p.n, 'aria-label': p.alt });
     var img = el('img', { src: src(p, 'thumb'), width: 240, height: Math.round(240 * p.h / p.w), alt: '', loading: 'lazy', decoding: 'async' });
-    b.append(img, document.createTextNode(String(p.n)));
+    b.append(img, document.createTextNode(p.label || String(p.n)));
     li.append(b); thumbs.append(li);
   });
   cbody.append(thumbs);
@@ -127,24 +145,111 @@
   function viewOf(n) {
     n = Math.min(Math.max(1, n), N);
     if (mode === 'single') return [n];
-    var a, b;
-    if (D.firstAlone) {
-      if (n === 1) return [1];
-      a = n % 2 === 0 ? n : n - 1;
-    } else {
-      a = n % 2 === 1 ? n : n - 1;
-    }
-    b = a + 1;
-    return b <= N ? [a, b] : [a];
+    return pagesIn(spreadOf[n]);
   }
   function pagesLabel(v) {
-    return (v.length > 1 ? 'Pages ' + v[0] + '–' + v[1] : 'Page ' + v[0]) + ' of ' + N;
+    var ls = v.map(function (n) { return D.pages[n - 1].label || String(n); });
+    if (ls.every(function (l) { return /^\d+$/.test(l); }))
+      return ls.length > 1 ? 'Pages ' + ls[0] + '–' + ls[ls.length - 1] : 'Page ' + ls[0];
+    return v.map(labelOf).join(' · ');
   }
 
   var trackTimer;
-  function render(dir) {
+  function render(dir, from) {
     var v = viewOf(current);
     current = v[0];
+    if (mode === 'spread') renderBook(spreadOf[current], dir, from);
+    else renderSingle(v, dir);
+    afterRender(v);
+  }
+
+  // ---------- spread mode: a book with page flips ----------
+  var book = null, flipTimer = null, flipToken = 0;
+  function pageImg(n, sizes) {
+    var p = D.pages[n - 1];
+    return el('img', {
+      src: src(p, 'md'),
+      srcset: src(p, 'md') + ' ' + D.widths.md + 'w, ' + src(p, 'lg') + ' ' + D.widths.lg + 'w',
+      sizes: sizes, width: p.w, height: p.h, alt: p.alt, draggable: 'false'
+    });
+  }
+  function face(n, sizes, cls) {   // contents of one side of a page: image, blank paper, or nothing
+    var f = el('div', { 'class': cls });
+    if (n) f.append(pageImg(n, sizes));
+    else if (n === 0) f.classList.add('paper');
+    else f.classList.add('none');
+    return f;
+  }
+  function bookSize() {
+    var h = stage.clientHeight - 32, w = stage.clientWidth - 2 * 56;   // leave room for the arrows
+    var ph = Math.max(100, Math.min(h, w / 2 / ratio));
+    return { pw: Math.round(ph * ratio), ph: Math.round(ph) };
+  }
+  function shift(k, pw) {            // centre a closed book (cover alone, or back cover alone)
+    var sp = spreads[k];
+    return sp[0] === null ? -pw / 2 : sp[1] === null ? pw / 2 : 0;
+  }
+  function edges(k) {                // page-edge stacks that grow and shrink as you read
+    var before = 0, after = 0;
+    for (var i = 0; i < k; i++) before++;
+    for (var j = k + 1; j < spreads.length; j++) after++;
+    var max = Math.max(1, spreads.length - 1);
+    function stack(px, side) {
+      var out = [];
+      for (var i = 1; i <= px; i++) out.push((side * i) + 'px ' + (i * 0.5) + 'px 0 ' + (i % 2 ? '#e9e7e1' : '#d9d6ce'));
+      out.push('0 1px 2px rgb(0 0 0 / .12)', '0 12px 32px rgb(0 0 0 / .16)');
+      return out.join(', ');
+    }
+    return { left: stack(Math.round(5 * before / max), -1), right: stack(Math.round(5 * after / max), 1) };
+  }
+  function renderBook(k, dir, fromK) {
+    var sz = bookSize(), sizes = sz.pw + 'px';
+    var token = ++flipToken;
+    clearTimeout(flipTimer);
+    var sp = spreads[k];
+    function settle() {
+      if (token !== flipToken) return;
+      var b = el('div', { 'class': 'book' });
+      b.style.setProperty('--pw', sz.pw + 'px');
+      b.style.setProperty('--ph', sz.ph + 'px');
+      b.style.transform = 'translateX(' + shift(k, sz.pw) + 'px)';
+      var L = face(sp[0], sizes, 'slot left'), R = face(sp[1], sizes, 'slot right');
+      var e = edges(k);
+      if (sp[0] !== null) L.style.boxShadow = e.left;
+      if (sp[1] !== null) R.style.boxShadow = e.right;
+      b.append(L, R);
+      view.replaceChildren(b);
+      book = b;
+    }
+    if (!dir || fromK == null || fromK === k || reduceMotion || !book) { settle(); return; }
+
+    // flip: the turning leaf shows the old page on its front and the new page on its back
+    var A = spreads[fromK], fwd = dir > 0;
+    var staticL = fwd ? A[0] : sp[0], staticR = fwd ? sp[1] : A[1];
+    var frontN = fwd ? A[1] : A[0], backN = fwd ? sp[0] : sp[1];
+    var b = el('div', { 'class': 'book flipping' });
+    b.style.setProperty('--pw', sz.pw + 'px');
+    b.style.setProperty('--ph', sz.ph + 'px');
+    b.style.transform = 'translateX(' + shift(fromK, sz.pw) + 'px)';
+    var L = face(staticL, sizes, 'slot left'), R = face(staticR, sizes, 'slot right');
+    var leaf = el('div', { 'class': 'leaf ' + (fwd ? 'right' : 'left') });
+    leaf.append(face(frontN, sizes, 'side front'), face(backN, sizes, 'side back'));
+    b.append(L, R, leaf);
+    var imgs = Array.prototype.slice.call(b.querySelectorAll('img'));
+    var ready = imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : Promise.resolve(); });
+    Promise.race([Promise.all(ready), new Promise(function (r) { setTimeout(r, 90); })]).then(function () {
+      if (token !== flipToken) return;
+      view.replaceChildren(b);
+      book = b;
+      void b.offsetWidth;
+      b.style.transform = 'translateX(' + shift(k, sz.pw) + 'px)';
+      leaf.classList.add('go');
+      flipTimer = setTimeout(settle, 720);
+    });
+  }
+
+  function renderSingle(v, dir) {
+    book = null;
     var stageH = stage.clientHeight - 32;
     var displayW = Math.max(100, Math.round(stageH * ratio));
     var imgs = v.map(function (n) {
@@ -163,14 +268,17 @@
     // swap once decoded (avoids a blank flash), but never wait long
     var ready = imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : Promise.resolve(); });
     Promise.race([Promise.all(ready), new Promise(function (r) { setTimeout(r, 350); })]).then(swap);
+  }
 
+  function afterRender(v) {
+    var displayW = Math.round((stage.clientHeight - 32) * ratio);
     var art = articleFor(v[v.length - 1]) || articleFor(v[0]);
     status.innerHTML = '';
     status.append(document.createTextNode(pagesLabel(v)));
     if (art) { var s = el('small'); s.textContent = art.title; status.append(s); }
     scrub.value = String(v[0]);
     prevBtn.disabled = v[0] <= 1;
-    nextBtn.disabled = v[v.length - 1] >= N;
+    nextBtn.disabled = mode === 'spread' ? spreadOf[v[0]] >= spreads.length - 1 : v[v.length - 1] >= N;
     thumbs.querySelectorAll('[aria-current]').forEach(function (b) { b.removeAttribute('aria-current'); });
     v.forEach(function (n) { var b = thumbs.querySelector('[data-page="' + n + '"]'); if (b) b.setAttribute('aria-current', 'page'); });
 
@@ -179,7 +287,7 @@
 
     // warm the cache for the neighbouring views
     [v[v.length - 1] + 1, v[v.length - 1] + 2, v[0] - 1, v[0] - 2].forEach(function (n) {
-      if (n >= 1 && n <= N) { var i = new Image(); i.sizes = displayW + 'px'; i.srcset = imgs[0].srcset.replace(/p\d{3}/g, D.pages[n - 1].f); }
+      if (n >= 1 && n <= N) { var i = new Image(); i.sizes = displayW + 'px'; i.srcset = src(D.pages[n - 1], 'md') + ' ' + D.widths.md + 'w, ' + src(D.pages[n - 1], 'lg') + ' ' + D.widths.lg + 'w'; }
     });
 
     clearTimeout(trackTimer);
@@ -190,11 +298,18 @@
 
   function go(n, dir) {
     var before = viewOf(current)[0];
+    var fromK = spreadOf[before];
     current = viewOf(n)[0];
-    if (current !== before || !view.firstChild) render(dir == null ? Math.sign(current - before) : dir);
+    if (current !== before || !view.firstChild) render(dir == null ? Math.sign(current - before) : dir, fromK);
   }
-  function next() { var v = viewOf(current); if (v[v.length - 1] < N) go(v[v.length - 1] + 1, 1); }
-  function prev() { var v = viewOf(current); if (v[0] > 1) go(v[0] - 1, -1); }
+  function next() {
+    if (mode === 'spread') { var k = spreadOf[current]; if (k < spreads.length - 1) go(pagesIn(k + 1)[0], 1); return; }
+    var v = viewOf(current); if (v[v.length - 1] < N) go(v[v.length - 1] + 1, 1);
+  }
+  function prev() {
+    if (mode === 'spread') { var k = spreadOf[current]; if (k > 0) go(pagesIn(k - 1)[0], -1); return; }
+    var v = viewOf(current); if (v[0] > 1) go(v[0] - 1, -1);
+  }
 
   // ---------- controls ----------
   prevBtn.addEventListener('click', prev);
@@ -213,6 +328,7 @@
     else if (k === 'ArrowLeft' || k === 'PageUp') { prev(); e.preventDefault(); }
     else if (k === 'Home') { go(1); e.preventDefault(); }
     else if (k === 'End') { go(N); e.preventDefault(); }
+    else if (k === 'z' || k === 'Z') { openZoom(); e.preventDefault(); }
   });
 
   // swipe
@@ -247,6 +363,13 @@
   }
   view.addEventListener('click', function (e) {
     if (Date.now() - swiped < 400) return;
+    if (mode === 'spread') {
+      var slot = e.target.closest('.slot, .leaf');
+      if (!slot) return;
+      if (slot.classList.contains('left') && !slot.classList.contains('none')) prev();
+      else if (slot.classList.contains('right') && !slot.classList.contains('none')) next();
+      return;
+    }
     if (e.target.tagName === 'IMG') openZoom();
   });
   zoomBtn.addEventListener('click', function () { openZoom(); });

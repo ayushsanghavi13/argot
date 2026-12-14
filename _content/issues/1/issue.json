@@ -1,0 +1,111 @@
+{
+  "number": 1,
+  "title": "Issue 1",
+  "subtitle": "Fall 2026",
+  "date": "2026-12-14",
+  "description": "The first issue of The Argot: long-form interviews with Rapsody, BERWYN and Bronze Nazareth, a love letter to LAUSSE THE CAT, and a playlist to read along to.",
+  "source_pdf": "issue.pdf",
+  "first_page_alone": true,
+  "blank_after": [],
+  "folio_one": 5,
+  "page_labels": {
+    "1": "Cover",
+    "2": "Inside front cover",
+    "3": "Contributors",
+    "4": "Contents",
+    "27": "Inside back cover",
+    "28": "Back cover"
+  },
+  "credits": "**Editor** Ayush Sanghavi · **Section Editors** Sophie Prock, Jules Morris · **Head of Design** Gabriela Ewart · **Logo and Social Media Design** Audrey Nannor · **Administrative Assistants** Mitchell Ichinkhorloo, Alessandra Carino",
+  "articles": [
+    {
+      "slug": "editors-letter",
+      "title": "Editor’s Letter",
+      "kind": "Editor’s Letter",
+      "authors": [
+        "Ayush Sanghavi"
+      ],
+      "start_page": 6,
+      "end_page": 7,
+      "image_page": 6,
+      "byline": "By Ayush Sanghavi",
+      "dek": "Editor Ayush Sanghavi on why we started The Argot, the Yale Broadcasting Company’s new hip-hop magazine, and what’s inside Issue 1.",
+      "seo_title": "Editor’s Letter: Welcome to The Argot"
+    },
+    {
+      "slug": "rapsody",
+      "title": "Rapsody",
+      "kind": "Interview",
+      "subject": "Rapsody",
+      "authors": [
+        "Ayush Sanghavi"
+      ],
+      "start_page": 8,
+      "end_page": 12,
+      "image_page": 8,
+      "byline": "Words by Ayush Sanghavi",
+      "dek": "The Grammy-winning North Carolina MC on God Gotta Afro & Gold Hoops, the science of rhyme, and why ‘underrated’ no longer bothers her.",
+      "seo_title": "Rapsody Interview on God Gotta Afro & Gold Hoops"
+    },
+    {
+      "slug": "berwyn",
+      "title": "BERWYN",
+      "kind": "Interview",
+      "subject": "BERWYN",
+      "authors": [
+        "Ayush Sanghavi"
+      ],
+      "start_page": 13,
+      "end_page": 17,
+      "image_page": 13,
+      "byline": "Interview and words by Ayush Sanghavi",
+      "dek": "The Mercury-nominated Trinidadian-British artist on major labels, political ambition, the meaning of home and the album he’s just finished.",
+      "seo_title": "BERWYN Interview on Major Labels, Politics and Home"
+    },
+    {
+      "slug": "bronze-nazareth",
+      "title": "Bronze Nazareth",
+      "kind": "Interview",
+      "subject": "Bronze Nazareth",
+      "authors": [
+        "Jules Morris",
+        "Ayush Sanghavi",
+        "Sophie Prock"
+      ],
+      "start_page": 18,
+      "end_page": 22,
+      "image_page": 18,
+      "byline": "Interview by Ayush Sanghavi and Sophie Prock · Words by Jules Morris",
+      "dek": "The Wu-Tang-affiliated producer and MC on psychology, Joy Road, the streaming era and the vault of beats left by his late brother Kevlaar 7.",
+      "seo_title": "Bronze Nazareth Interview: Wu-Tang and the Vault"
+    },
+    {
+      "slug": "lausse-the-cat",
+      "title": "A Love Letter to… LAUSSE THE CAT",
+      "kind": "Love Letter",
+      "subject": "LAUSSE THE CAT",
+      "authors": [
+        "Ayush Sanghavi"
+      ],
+      "start_page": 23,
+      "end_page": 24,
+      "image_page": 23,
+      "byline": "By Ayush Sanghavi",
+      "dek": "In the first of our Love Letters, a deep dive into the masked Camden rapper behind The Mocking Stars."
+    },
+    {
+      "slug": "playlist",
+      "title": "Playlist",
+      "kind": "Playlist",
+      "authors": [
+        "Jules Morris"
+      ],
+      "start_page": 25,
+      "end_page": 25,
+      "image_page": 25,
+      "byline": "Curated by Jules Morris",
+      "dek": "Twelve tracks to read Issue 1 by, from Rapsody, BERWYN, Bronze Nazareth and LAUSSE THE CAT. Curated by Jules Morris.",
+      "seo_title": "Issue 1 Playlist"
+    }
+  ]
+}

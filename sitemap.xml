@@ -2,5 +2,41 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://argot.press/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/about/</loc>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/editors-letter/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/rapsody/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/berwyn/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/bronze-nazareth/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/lausse-the-cat/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://argot.press/issues/1/playlist/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

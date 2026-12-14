@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>The Argot</title>
+  <subtitle>The Yale Broadcasting Company’s hip-hop magazine: long-form, meaningful interviews with the artists who have something valuable to say.</subtitle>
+  <link href="https://argot.press/feed.xml" rel="self"/>
+  <link href="https://argot.press/"/>
+  <id>https://argot.press/</id>
+  <updated>2026-12-14T00:00:00Z</updated>
+  <icon>https://argot.press/icon-192.png</icon>
+  <author><name>The Argot</name></author>
+  <entry>
+    <title>Editor’s Letter</title>
+    <link href="https://argot.press/issues/1/editors-letter/"/>
+    <id>https://argot.press/issues/1/editors-letter/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <author><name>Ayush Sanghavi</name></author>
+    <summary>Editor Ayush Sanghavi on why we started The Argot, the Yale Broadcasting Company’s new hip-hop magazine, and what’s inside Issue 1.</summary>
+  </entry>
+  <entry>
+    <title>Rapsody</title>
+    <link href="https://argot.press/issues/1/rapsody/"/>
+    <id>https://argot.press/issues/1/rapsody/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <author><name>Ayush Sanghavi</name></author>
+    <summary>The Grammy-winning North Carolina MC on God Gotta Afro &amp; Gold Hoops, the science of rhyme, and why ‘underrated’ no longer bothers her.</summary>
+  </entry>
+  <entry>
+    <title>BERWYN</title>
+    <link href="https://argot.press/issues/1/berwyn/"/>
+    <id>https://argot.press/issues/1/berwyn/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <author><name>Ayush Sanghavi</name></author>
+    <summary>The Mercury-nominated Trinidadian-British artist on major labels, political ambition, the meaning of home and the album he’s just finished.</summary>
+  </entry>
+  <entry>
+    <title>Bronze Nazareth</title>
+    <link href="https://argot.press/issues/1/bronze-nazareth/"/>
+    <id>https://argot.press/issues/1/bronze-nazareth/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <author><name>Jules Morris</name></author>
+    <author><name>Ayush Sanghavi</name></author>
+    <author><name>Sophie Prock</name></author>
+    <summary>The Wu-Tang-affiliated producer and MC on psychology, Joy Road, the streaming era and the vault of beats left by his late brother Kevlaar 7.</summary>
+  </entry>
+  <entry>
+    <title>A Love Letter to… LAUSSE THE CAT</title>
+    <link href="https://argot.press/issues/1/lausse-the-cat/"/>
+    <id>https://argot.press/issues/1/lausse-the-cat/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <author><name>Ayush Sanghavi</name></author>
+    <summary>In the first of our Love Letters, a deep dive into the masked Camden rapper behind The Mocking Stars.</summary>
+  </entry>
+  <entry>
+    <title>Playlist</title>
+    <link href="https://argot.press/issues/1/playlist/"/>
+    <id>https://argot.press/issues/1/playlist/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <author><name>Jules Morris</name></author>
+    <summary>Twelve tracks to read Issue 1 by, from Rapsody, BERWYN, Bronze Nazareth and LAUSSE THE CAT. Curated by Jules Morris.</summary>
+  </entry>
+  <entry>
+    <title>Issue 1: Fall 2026</title>
+    <link href="https://argot.press/issues/1/"/>
+    <id>https://argot.press/issues/1/</id>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>The first issue of The Argot: long-form interviews with Rapsody, BERWYN and Bronze Nazareth, a love letter to LAUSSE THE CAT, and a playlist to read along to.</summary>
+  </entry>
+</feed>

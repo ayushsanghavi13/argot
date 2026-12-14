@@ -51,7 +51,7 @@
 {% if issue.credits %}
 <section class="credits prose">
   <h2>Credits</h2>
-  {{ issue.credits }}
+  {{ issue.credits | safe }}
 </section>
 {% endif %}
 {% endblock %}

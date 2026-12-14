@@ -12,6 +12,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="The Argot" href="/feed.xml">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Argot">
@@ -29,29 +30,34 @@
 <meta name="twitter:image" content="https://argot.press/og.png">
 <meta name="twitter:image:alt" content="The Argot logo">
 
-<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serious-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script data-goatcounter="https://argot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>window.argotTrack=function(p,t){window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})};</script>
 
 
-<style>
-  @font-face { font-family:'Archivo'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/assets/fonts/archivo.woff2') format('woff2'); }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { min-height:100vh; min-height:100dvh; background:#fafaf7; color:#000000;
-         font-family:'Archivo', system-ui, -apple-system, sans-serif; display:flex; align-items:center;
-         justify-content:center; text-align:center; padding:2rem; }
-  main { width:100%; max-width:24rem; }
-  img { display:block; width:100%; height:auto; }
-  h1 { margin-top:2.5rem; font-size:1.2rem; font-weight:500; }
-  p { margin-top:.4rem; font-size:1.05rem; line-height:1.5; }
-  a { color:inherit; }
-</style>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
-  <main>
-    <a href="/"><img src="/argot-logo.png" width="1000" height="422" alt="The Argot, home"></a>
-    <h1>Page not found</h1>
-    <p>This page doesn’t exist. <a href="/">Go to the homepage</a></p>
-  </main>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <a class="site-logo" href="/" aria-label="The Argot, home"><img src="/argot-logo.png" width="1000" height="422" alt="The Argot"></a>
+  <nav aria-label="Main">
+    <a href="/issues/">Issues</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+
+<main id="content" class="page notfound">
+  <h1 class="page-title">Page not found</h1>
+  <p>This page doesn’t exist, or it has moved.</p>
+  <p><a class="button" href="/">Go to the homepage</a></p>
+</main>
+<footer class="site-footer">
+  <p>© 2026 The Argot, a Yale Broadcasting Company publication.</p>
+  <p>
+    <a href="/about/">About</a>
+<a href="https://www.instagram.com/argot.press/" rel="me">Instagram</a><a href="mailto:argot@wybc.com">argot@wybc.com</a>  </p>
+</footer>
+
 </body>
 </html>

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className+=" js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Argot | The Yale Broadcasting Company’s hip-hop magazine</title>
-<meta name="description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 out Monday, December 14.">
+<meta name="description" content="The Yale Broadcasting Company’s hip-hop magazine: long-form, meaningful interviews with the artists who have something valuable to say.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#fafaf7">
 <meta name="color-scheme" content="light">
@@ -13,22 +14,23 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="The Argot" href="/feed.xml">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Argot">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The Argot">
-<meta property="og:description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 out Monday, December 14.">
+<meta property="og:description" content="The Yale Broadcasting Company’s hip-hop magazine: long-form, meaningful interviews with the artists who have something valuable to say.">
 <meta property="og:url" content="https://argot.press/">
-<meta property="og:image" content="https://argot.press/og.png">
+<meta property="og:image" content="https://argot.press/issues/1/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Argot logo">
+<meta property="og:image:alt" content="Cover of The Argot, Issue 1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Argot">
-<meta name="twitter:description" content="The Yale Broadcasting Company’s new hip-hop magazine. Issue 1 out Monday, December 14.">
-<meta name="twitter:image" content="https://argot.press/og.png">
-<meta name="twitter:image:alt" content="The Argot logo">
+<meta name="twitter:description" content="The Yale Broadcasting Company’s hip-hop magazine: long-form, meaningful interviews with the artists who have something valuable to say.">
+<meta name="twitter:image" content="https://argot.press/issues/1/og.jpg">
+<meta name="twitter:image:alt" content="Cover of The Argot, Issue 1">
 
 <script type="application/ld+json">
 {
@@ -64,48 +66,110 @@
       "sameAs": [
         "https://www.instagram.com/argot.press/"
       ]
+    },
+    {
+      "@type": "Periodical",
+      "@id": "https://argot.press/#periodical",
+      "name": "The Argot",
+      "url": "https://argot.press/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://argot.press/#organization"
+      }
+    },
+    {
+      "@type": "PublicationIssue",
+      "@id": "https://argot.press/issues/1/#issue",
+      "issueNumber": "1",
+      "name": "The Argot, Issue 1",
+      "datePublished": "2026-12-14",
+      "url": "https://argot.press/issues/1/",
+      "image": "https://argot.press/issues/1/cover.jpg",
+      "isPartOf": {
+        "@id": "https://argot.press/#periodical"
+      },
+      "numberOfPages": 28,
+      "hasPart": [
+        {
+          "@type": "Article",
+          "headline": "Editor’s Letter",
+          "url": "https://argot.press/issues/1/editors-letter/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Rapsody",
+          "url": "https://argot.press/issues/1/rapsody/"
+        },
+        {
+          "@type": "Article",
+          "headline": "BERWYN",
+          "url": "https://argot.press/issues/1/berwyn/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Bronze Nazareth",
+          "url": "https://argot.press/issues/1/bronze-nazareth/"
+        },
+        {
+          "@type": "Article",
+          "headline": "A Love Letter to… LAUSSE THE CAT",
+          "url": "https://argot.press/issues/1/lausse-the-cat/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Playlist",
+          "url": "https://argot.press/issues/1/playlist/"
+        }
+      ]
     }
   ]
 }
 </script>
 
-<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serious-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/argot-logo.png">
 <script data-goatcounter="https://argot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>window.argotTrack=function(p,t){window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})};</script>
 
-
-<style>
-  @font-face {
-    font-family:'Archivo'; font-style:normal; font-weight:100 900; font-display:swap;
-    src:url('/assets/fonts/archivo.woff2') format('woff2');
-  }
-  :root { --bg:#fafaf7; --fg:#000000; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body {
-    min-height:100vh; min-height:100dvh;
-    background:var(--bg);
-    color:var(--fg);
-    font-family:'Archivo', system-ui, -apple-system, sans-serif;
-    display:flex; align-items:center; justify-content:center;
-    text-align:center; padding:2rem;
-  }
-  main { width:100%; max-width:40rem; }
-  h1 { line-height:0; }
-  h1 img { display:block; width:100%; height:auto; margin:0 auto; }
-  p {
-    margin-top:2.5rem;
-    font-size:clamp(1rem, 2.6vw, 1.2rem); line-height:1.5; font-weight:400;
-  }
-  p strong { display:block; margin-top:.4rem; font-weight:500; }
-</style>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
-  <main>
-    <h1><img src="/argot-logo.png" width="1000" height="422" alt="The Argot"></h1>
-    <p>The Yale Broadcasting Company’s new hip-hop magazine.
-      <strong>Issue 1 out Monday, December 14</strong>
-    </p>
-  </main>
+<body class="home">
+<a class="skip" href="#content">Skip to content</a><main id="content">
+<header class="home-masthead">
+  <h1><img src="/argot-logo.png" width="1000" height="422" alt="The Argot"></h1>
+  <p>The Yale Broadcasting Company’s new hip-hop magazine.</p>
+  <nav aria-label="Main"><a href="/issues/">Issues</a><a href="/about/">About</a></nav>
+</header>
+
+<section class="feature" aria-labelledby="latest-title">
+  <a class="feature-cover" href="/issues/1/" tabindex="-1" aria-hidden="true">
+    <img src="/issues/1/pages/p001-md.webp"
+         srcset="/issues/1/pages/p001-md.webp 900w, /issues/1/pages/p001-lg.webp 1800w"
+         sizes="(min-width: 60rem) 26rem, 80vw"
+         width="1800" height="2329" alt="" fetchpriority="high">
+  </a>
+  <div class="feature-text">
+    <p class="kicker">Out now · December 14, 2026</p>
+    <h2 id="latest-title">Issue 1<span>Fall 2026</span></h2>
+<p class="feature-dek">The first issue of The Argot: long-form interviews with Rapsody, BERWYN and Bronze Nazareth, a love letter to LAUSSE THE CAT, and a playlist to read along to.</p>    <a class="button" href="/issues/1/">Read Issue 1</a>
+    <h3 class="toc-label">In this issue</h3>
+    <ol class="toc-mini">
+      <li><a href="/issues/1/editors-letter/">Editor’s Letter</a></li>
+      <li><a href="/issues/1/rapsody/">Rapsody</a></li>
+      <li><a href="/issues/1/berwyn/">BERWYN</a></li>
+      <li><a href="/issues/1/bronze-nazareth/">Bronze Nazareth</a></li>
+      <li><a href="/issues/1/lausse-the-cat/">A Love Letter to… LAUSSE THE CAT</a></li>
+      <li><a href="/issues/1/playlist/">Playlist</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© 2026 The Argot, a Yale Broadcasting Company publication.</p>
+  <p>
+    <a href="/about/">About</a>
+<a href="https://www.instagram.com/argot.press/" rel="me">Instagram</a><a href="mailto:argot@wybc.com">argot@wybc.com</a>  </p>
+</footer>
+
 </body>
 </html>

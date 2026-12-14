@@ -43,6 +43,15 @@ WEBP_QUALITY = 84
 
 # --------------------------------------------------------------------------- helpers
 
+def rmtree(path: Path):
+    """shutil.rmtree that copes with OneDrive marking synced folders read-only."""
+    import os, stat
+    def force(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    shutil.rmtree(path, onexc=force) if sys.version_info >= (3, 12) else shutil.rmtree(path, onerror=force)
+
+
 def load_json(p: Path):
     return json.loads(p.read_text(encoding="utf-8"))
 
@@ -74,8 +83,19 @@ def human_date(iso: str) -> str:
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
-def page_range(a: int, b: int) -> str:
+def page_range(a, b) -> str:
     return f"page {a}" if a == b else f"pages {a}–{b}"
+
+
+def page_label(issue: dict, n: int) -> str:
+    """The page's name as printed: an explicit label ("Cover"), else its folio, else its PDF number.
+    issue.json "folio_one" is the PDF page that carries the printed page number 1."""
+    labels = issue.get("page_labels", {})
+    if str(n) in labels:
+        return labels[str(n)]
+    if issue.get("folio_one") and n >= issue["folio_one"]:
+        return str(n - issue["folio_one"] + 1)
+    return str(n)
 
 
 def file_hash(p: Path) -> str:
@@ -127,7 +147,7 @@ def render_issue_images(issue: dict, src_dir: Path, out_dir: Path, bg: str):
     fresh = not (stamp_file.exists() and stamp_file.read_text() == digest)
     if fresh:
         if pages_dir.exists():
-            shutil.rmtree(pages_dir)
+            rmtree(pages_dir)
         pages_dir.mkdir(parents=True)
         print(f"  rendering {len(pages)} pages from {pdf.name} …")
 
@@ -241,7 +261,7 @@ def load_issues(site, out: Path, render: bool):
             a.setdefault("authors", [])
             a.setdefault("photographers", [])
             a.setdefault("end_page", a["start_page"])
-            a["pages_label"] = page_range(a["start_page"], a["end_page"])
+            a["pages_label"] = page_range(page_label(issue, a["start_page"]), page_label(issue, a["end_page"]))
             md_file = d / "articles" / f"{a['slug']}.md"
             a["has_text"] = md_file.exists()
             a["path"] = f"{issue['path']}{a['slug']}/" if a["has_text"] else f"{issue['path']}#p{a['start_page']}"
@@ -275,7 +295,9 @@ def load_issues(site, out: Path, render: bool):
         # label each page with the article it belongs to (for alt text and the contents panel)
         for p in issue.get("pages", []):
             p["article"] = next((a["title"] for a in arts if a["start_page"] <= p["n"] <= a["end_page"]), None)
-            p["alt"] = f"Page {p['n']}" + (f": {p['article']}" if p["article"] else "")
+            p["label"] = page_label(issue, p["n"])
+            p["alt"] = (f"Page {p['label']}" if p["label"].isdigit() else p["label"]) + \
+                (f": {p['article']}" if p["article"] else "")
             if p["n"] == 1:
                 p["alt"] = f"Cover of The Argot, {issue['title']}"
         issues.append(issue)
@@ -338,7 +360,7 @@ def ld_article(site, issue, a):
            "image": [f"{site['url']}{issue['path']}{a['slug']}/og.jpg"],
            "publisher": {"@id": f"{site['url']}/#organization"},
            "isPartOf": {"@id": f"{site['url']}{issue['path']}#issue"},
-           "pageStart": str(a["start_page"]), "pageEnd": str(a["end_page"]),
+           "pageStart": page_label(issue, a["start_page"]), "pageEnd": page_label(issue, a["end_page"]),
            "wordCount": a.get("words")}
     if a["authors"]:
         art["author"] = people(a["authors"])
@@ -368,7 +390,7 @@ def build(out: Path, launched: bool):
     for d in GENERATED_DIRS:
         target = out / d
         if target.exists() and not launched:
-            shutil.rmtree(target)
+            rmtree(target)
 
     def write(rel: str, text: str):
         p = out / rel
@@ -395,7 +417,7 @@ def build(out: Path, launched: bool):
         if issues_out.exists():   # remove issues that no longer exist in _content
             for d in issues_out.iterdir():
                 if d.is_dir() and d.name not in keep:
-                    shutil.rmtree(d)
+                    rmtree(d)
 
         page("home.html", "index.html", issue=latest, issues=issues,
              jsonld=ld(ld_website(site), ld_org(site), ld_periodical(site), ld_issue(site, latest)))
@@ -419,7 +441,9 @@ def build(out: Path, launched: bool):
                 "title": issue["title"],
                 "base": f"{issue['path']}pages/",
                 "firstAlone": issue.get("first_page_alone", True),
-                "pages": [{"n": p["n"], "f": p["name"], "w": p["w"], "h": p["h"], "alt": p["alt"]}
+                # unprinted pages in the physical copy (e.g. the inside front cover), so spreads pair as printed
+                "blankAfter": issue.get("blank_after", []),
+                "pages": [{"n": p["n"], "f": p["name"], "w": p["w"], "h": p["h"], "alt": p["alt"], "label": p["label"]}
                           for p in issue["pages"]],
                 "articles": [{"title": a["title"], "start": a["start_page"], "end": a["end_page"],
                               "subject": a.get("subject", ""),
@@ -478,7 +502,7 @@ def preview_copy_static(out: Path):
                  "icon-192.png", "icon-512.png", "icon-maskable-512.png"]:
         shutil.copy2(ROOT / name, out / name)
     if (out / "assets").exists():
-        shutil.rmtree(out / "assets")
+        rmtree(out / "assets")
     shutil.copytree(ROOT / "assets", out / "assets")
 
 
