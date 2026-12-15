@@ -11,7 +11,7 @@
 {% for issue in issues %}
 {% for a in issue.articles if a.has_text %}
   <entry>
-    <title>{{ a.title }}</title>
+    <title>{{ a.seo_title or a.title }}</title>
     <link href="{{ site.url }}{{ a.path }}"/>
     <id>{{ site.url }}{{ a.path }}</id>
     <published>{{ a.date | default(issue.date) }}T00:00:00Z</published>

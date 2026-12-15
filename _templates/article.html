@@ -15,7 +15,7 @@
       {% if a.byline %}{{ a.byline }}{% elif a.authors %}By {{ a.authors | join(", ") }}{% endif %}
       {% if a.photographers %}{% if a.authors %} · {% endif %}Photographs by {{ a.photographers | join(", ") }}{% endif %}
     </p>
-    <p class="meta"><time datetime="{{ a.date | default(issue.date) }}">{{ (a.date | default(issue.date)) | human_date }}</time> · {{ a.minutes }} min read · <a href="{{ a.reader_path }}">View in print layout ({{ a.pages_label }})</a></p>
+    <p class="meta"><time datetime="{{ a.date | default(issue.date) }}">{{ (a.date | default(issue.date)) | human_date }}</time> · {{ a.minutes }} min read · <a href="{{ a.reader_path }}">View in print layout ({{ a.pages_label }})</a><span class="share-wrap" hidden> · <button class="share" type="button">Share</button></span></p>
   </header>
 
   {% if a.hero_src %}
@@ -30,6 +30,7 @@
   </div>
 
   <footer class="article-foot">
+    <p class="share-wrap" hidden><button class="share button" type="button">Share this piece</button></p>
     <p><a href="{{ a.reader_path }}">See this piece as it appears in print →</a></p>
     <nav class="article-nav" aria-label="More from {{ issue.title }}">
       {% if a.prev %}<a class="prev" href="{{ a.prev.path }}"><span>Previous</span>{{ a.prev.title }}</a>{% endif %}
@@ -39,3 +40,4 @@
   </footer>
 </article>
 {% endblock %}
+{% block scripts %}<script src="/assets/js/share.js" defer></script>{% endblock %}

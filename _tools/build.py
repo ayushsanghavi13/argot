@@ -191,11 +191,63 @@ def make_share_image(page_img, dest: Path, bg: str, size=(1200, 630)):
     canvas.save(dest, "JPEG", quality=86, optimize=True, progressive=True)
 
 
-def article_share_image(issue_out: Path, page_n: int, dest: Path, bg: str):
-    from PIL import Image
-    src = issue_out / "pages" / f"p{page_n:03d}-lg.webp"
-    if not dest.exists() or dest.stat().st_mtime < src.stat().st_mtime:
-        make_share_image(Image.open(src), dest, bg)
+def share_font(name: str, size: int):
+    """Load one of the site's woff2 fonts for Pillow, which can't read woff2 itself."""
+    import io
+    from fontTools.ttLib import TTFont
+    from PIL import ImageFont
+    f = TTFont(ROOT / "assets" / "fonts" / name)
+    f.flavor = None
+    buf = io.BytesIO()
+    f.save(buf)
+    buf.seek(0)
+    return ImageFont.truetype(buf, size)
+
+
+def article_share_image(issue_out: Path, page_n: int, dest: Path, bg: str, title: str, dek: str, kicker: str):
+    """1200×630 social card: the printed page beside the headline, summary and logo."""
+    from PIL import Image, ImageDraw
+    W, H, pad = 1200, 630, 56
+    canvas = Image.new("RGB", (W, H), bg)
+    page_img = Image.open(issue_out / "pages" / f"p{page_n:03d}-lg.webp").convert("RGB")
+    pw = round(page_img.width * H / page_img.height)
+    canvas.paste(page_img.resize((pw, H), Image.LANCZOS), (0, 0))
+    d = ImageDraw.Draw(canvas)
+    d.line((pw, 0, pw, H), fill="#d9d9d4", width=1)
+    x, width = pw + pad, W - pw - 2 * pad
+    # Serious Sans has no ellipsis, dashes or middle dot
+    plain = lambda t: t.replace("…", "...").replace("—", "-").replace("–", "-")
+
+    def wrap(text, font):
+        lines = [""]
+        for word in plain(text).split():
+            trial = (lines[-1] + " " + word).strip()
+            if lines[-1] and d.textlength(trial, font=font) > width:
+                lines.append(word)
+            else:
+                lines[-1] = trial
+        return lines
+
+    logo = Image.open(ROOT / "argot-logo.png").convert("RGBA")
+    logo = logo.resize((210, round(logo.height * 210 / logo.width)), Image.LANCZOS)
+    logo_y = H - pad - logo.height + 10
+    for size in range(60, 33, -2):               # largest headline that leaves room for the summary
+        big, small = share_font("serious-sans-bold.woff2", size), share_font("serious-sans.woff2", 27)
+        head, body = wrap(title, big), wrap(dek, small)
+        end = pad + 44 + len(head) * size * 1.12 + 22 + len(body) * 37
+        if end < logo_y - 20 and all(d.textlength(l, font=big) <= width for l in head):
+            break
+    d.text((x, pad), plain(kicker), font=share_font("serious-sans.woff2", 22), fill="#6b6b66")
+    y = pad + 44
+    for line in head:
+        d.text((x, y), line, font=big, fill="#111111")
+        y += size * 1.12
+    y += 22
+    for line in body:
+        d.text((x, y), line, font=small, fill="#333333")
+        y += 37
+    canvas.paste(logo, (x, logo_y), logo)
+    canvas.save(dest, "JPEG", quality=88, optimize=True, progressive=True)
 
 
 # --------------------------------------------------------------------------- text extraction
@@ -354,7 +406,7 @@ def ld_breadcrumbs(site, crumbs):
 def ld_article(site, issue, a):
     people = lambda names: [{"@type": "Person", "name": n} for n in names]
     art = {"@type": "Article", "@id": f"{site['url']}{a['path']}#article",
-           "headline": a["title"], "description": a.get("dek", ""),
+           "headline": a.get("seo_title") or a["title"], "description": a.get("dek", ""),
            "url": f"{site['url']}{a['path']}", "mainEntityOfPage": f"{site['url']}{a['path']}",
            "datePublished": a.get("date", issue["date"]), "inLanguage": site["language"],
            "image": [f"{site['url']}{issue['path']}{a['slug']}/og.jpg"],
@@ -464,7 +516,8 @@ def build(out: Path, launched: bool):
                 art_out = issue_out / a["slug"]
                 art_out.mkdir(parents=True, exist_ok=True)
                 article_share_image(issue_out, a.get("image_page", a["start_page"]), art_out / "og.jpg",
-                                    site["colors"]["background"])
+                                    site["colors"]["background"], a.get("seo_title") or a["title"],
+                                    a.get("dek", ""), f"{issue['title']} | {a['kind']}")
                 page("article.html", f"issues/{issue['number']}/{a['slug']}/index.html",
                      issue=issue, a=a,
                      jsonld=ld(ld_article(site, issue, a),

@@ -131,6 +131,8 @@ ol, ul { list-style:none; }
 .article-head .dek { font-family:var(--serif); font-size:clamp(1.15rem, 1rem + .6vw, 1.4rem); line-height:1.45; }
 .article-head .byline { margin-top:1.25rem; font-weight:400; }
 .article-head .meta { margin-top:.25rem; font-size:.9rem; color:var(--muted); }
+.share { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:.15em; }
+.share.button { padding:.8rem 1.4rem; background:var(--fg); color:var(--bg); text-decoration:none; }
 .article-hero { max-width:60rem; margin:2.5rem auto 0; }
 .article-hero img { width:100%; }
 .article-body { margin-top:2.5rem; }

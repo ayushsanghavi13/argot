@@ -1,5 +1,5 @@
 {# Shared <head> for every page. #}
-{% macro head(site, title, description, path, og_type="website", image=None, image_w=1200, image_h=630, image_alt=None, robots="index, follow", jsonld=None, preload_logo=False, og_title=None) %}
+{% macro head(site, title, description, path, og_type="website", image=None, image_w=1200, image_h=630, image_alt=None, robots="index, follow, max-image-preview:large", jsonld=None, preload_logo=False, og_title=None) %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }}</title>
